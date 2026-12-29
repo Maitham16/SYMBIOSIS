@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYMBIOSIS · The shell experiment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 52 42" aria-hidden="true"><path d="M22 38C15 29 1 24 2 15S13 8 15 9C16 1 29-3 36 8C47 6 54 16 45 24L30 38Z"/><path d="M12 16L24 33M26 11V33M40 16L29 33" stroke="white" fill="none" stroke-width="3"/></svg>
+ <b>SYMBIOSIS</b><span id="world"></span>
+ <nav><button id="new">New lagoon</button><button id="csv">Export CSV</button><button id="notes">Lab notes</button></nav>
+</header>
+<main>
+ <section class="view">
+  <canvas id="city" aria-label="Drag to orbit, scroll to zoom, select a beach"></canvas>
+  <div id="mode"></div><small class="tip">Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Select beach</small>
+  <div class="camera"><button data-shot="wide">Lagoon</button><button data-shot="map">Overhead</button><button data-shot="shell">Shell</button><button data-shot="crab" id="portrait">Crab</button></div>
+ </section>
+ <aside>
+  <section class="results">
+   <div class="tabs"><button id="equal">Equal shares</button><button id="memory">With memory</button></div>
+   <div class="line"><strong><span id="counter"></span> alive</strong><small id="pair"></small></div>
+   <canvas id="graph" width="618" height="157" aria-label="Residents and visitors over the 300 tides"></canvas>
+   <div class="line legend"><div><i></i>Residents <b id="residents"></b></div><div><i></i>Visitors <b id="guests"></b></div></div>
+   <div class="metrics"><div><small>Pulling</small><strong id="hands"></strong></div><div><small>Shells open</small><strong id="open"></strong></div></div>
+  </section>
+  <section class="watch">
+   <div class="line"><button id="left" aria-label="Previous shell">‹</button><strong id="island"></strong><button id="right" aria-label="Next shell">›</button><b id="lock"></b></div>
+   <div id="seats"></div>
+   <div class="line"><b id="crab"></b><span id="decision"></span></div>
+   <div id="energy"></div>
+  </section>
+ </aside>
+ <section class="controls">
+  <div class="line bar">
+   <button id="play">Play</button><button id="back" aria-label="Previous tide">−</button>
+   <label>Tide <input type="number" id="number" min="0" max="300" step="1" value="0"></label>
+   <button id="next" aria-label="Next tide">+</button><button id="speed">4×</button>
+   <nav><button id="arrival">Tide 61</button><button id="find">First shut shell</button><button id="finish">End</button></nav>
+   <nav><button id="incoming"></button><button id="need"></button><button id="learn"></button><button id="reset">Reset</button></nav>
+  </div>
+  <input type="range" min="0" max="300" step="1" value="0" id="tide" aria-label="Experiment timeline">
+  <div class="line axis"><span>0</span><span>60</span><span>120</span><span>180</span><span>240</span><span>300</span></div>
+ </section>
+</main>
+<dialog id="about">
+ <form method="dialog"><button>Close</button></form>
+ <small>SYMBIOSIS / EXPERIMENT</small>
+ <h2>Who opens the shell?</h2>
+ <p>Twelve islands have eight seats each. A shell releases 17 food when enough animals pull. Everyone spends 1.42 energy each tide. Pulling costs another 0.48 whether the shell opens or stays shut.</p>
+ <p>Residents start with a coin toss. A successful pull or a near miss while waiting encourages pulling. A failed pull or a meal without work discourages it. Learning off freezes decisions at even odds. Visitors always wait.</p>
+ <p>At tide 61 visitors replace residents in randomly selected seats, keeping their energy. Set visitors to zero for a control. Both histories use equal shares through tide 60. With memory, recent contributors get more food. Weight is 0.12 plus 0.88 times previous credit. New crabs start with half credit.</p>
+ <p>Select a shell, then a numbered seat. A bar below a seat marks a pull. The display shows the meal before departures. Deaths free seats. Well-fed crabs can split their energy with offspring. Children inherit type and half the learned preference. Some animals trade places every fourth tide.</p>
+ <p>The population graph marks tide 61 and the current tide. These are invented behavioral rules for an experiment, not evidence about real crabs.</p>
+</dialog>
+<script src="assets/three.min.js"></script>
+<script src="lagoon.js"></script>
+<script src="reef.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
